@@ -38,7 +38,7 @@
       ninja;
 
   RUN set -ex; \
-    apk --update --no-cache upgrade;
+    apk --no-cache --update --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community upgrade;
 
   RUN set -ex; \
     pip install \
