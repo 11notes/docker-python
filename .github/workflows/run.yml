@@ -57,13 +57,13 @@ jobs:
           wait-for-completion: true
           workflow: org.version.yml
           token: "${{ secrets.REPOSITORY_TOKEN }}"
-          inputs: '{ "version":"${{ env.LATEST_VERSION }}" }'
+          inputs: '{ "version":"${{ env.LATEST_VERSION }}", "wait":true }'
 
       - name: call wheel
         if: env.ACTIONS_UPDATE == 'true'
         uses: benc-uk/workflow-dispatch@d004979be141727c7a17c28f603e2facc40d0855 # v1.3.3
         with:
-          wait-for-completion: false
+          wait-for-completion: true
           workflow: wheel.yml
           token: "${{ secrets.REPOSITORY_TOKEN }}"
           inputs: '{ "version":"${{ env.LATEST_VERSION }}" }'
